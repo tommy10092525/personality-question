@@ -1,25 +1,42 @@
 import { useState } from "react";
-import { questions, type Question } from "./constants";
+import { questions } from "./constants";
 
 const App = () => {
-  const [answered, setAnswered] = useState<
-    (Question & { answer: number; id: number })[]
-  >([]);
+  /** 回答を評価値-1で初期化 */
+  const [answered, setAnswered] = useState<{ v: number; id: number }[]>(
+    Array.from({ length: questions.length }).map((_, idx) => {
+      return { id: idx + 1, v: -1 };
+    }),
+  );
+
+  /** IDと評価値から答えを更新する関数 */
+  const handleInsertAnswer = ({ id, v }: { id: number; v: number }) => {
+    setAnswered((prev) => {
+      const next = prev.map((answer) => {
+        if (answer.id === id) {
+          return { ...answer, v };
+        } else {
+          return { ...answer };
+        }
+      });
+      return next;
+    });
+  };
+
   console.log(answered);
+
   return (
     <div>
       {questions.map((q, id) => {
         return (
-          <>
+          <div key={id}>
             <h2>
               Q.{id + 1} {q.text}
             </h2>
             <div>
               <button
                 onClick={() => {
-                  setAnswered((prev) => {
-                    return [...prev, { ...q, answer: 1, id }];
-                  });
+                  handleInsertAnswer({ id, v: 1 });
                 }}
               >
                 まったく当てはまらない
@@ -29,7 +46,7 @@ const App = () => {
               <button onClick={() => {}}>ややあてはまる</button>
               <button onClick={() => {}}>かなりあてはまる</button>
             </div>
-          </>
+          </div>
         );
       })}
     </div>
