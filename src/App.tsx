@@ -23,6 +23,20 @@ const App = () => {
     });
   };
 
+  /** IDから回答を削除する関数 */
+  const handleDeleteAnswer=({id}:{id:number})=>{
+    setAnswered(prev=>{
+      const next=prev.map(answer=>{
+        if(answer.id===id){
+          return {...answer,v:-1}
+        }else{
+          return {...answer}
+        }
+      })
+      return next
+    })
+  }
+
   console.log(answered);
 
   return (
@@ -45,6 +59,9 @@ const App = () => {
               <button onClick={() => {}}>どちらともいえない</button>
               <button onClick={() => {}}>ややあてはまる</button>
               <button onClick={() => {}}>かなりあてはまる</button>
+              <button onClick={()=>{
+                handleDeleteAnswer({id})
+              }}></button>
             </div>
           </div>
         );
