@@ -11,7 +11,7 @@ const App = () => {
     questions.map((q, idx) => {
       return {
         ...q,
-        v: -1,
+        v: null,
         id: idx + 1,
       };
     }),
@@ -38,7 +38,7 @@ const App = () => {
   };
 
   const total = calculateTotal(answered);
-  const isFinished = !answered.find((a) => a.v === -1);
+  const isFinished = !answered.find((a) => a.v === null);
 
   return (
     <div>

@@ -27,13 +27,13 @@ export const reducer = (state: Answered[], action: Action) => {
     case "DELETE":
       return state.map((answered) => {
         if (action.payload.id === answered.id) {
-          return { ...answered, v: -1 };
+          return { ...answered, v: null };
         } else {
           return { ...answered };
         }
       });
     case "RESET":
-      return state.map(item=>({...item,v:-1}))
+      return state.map(item=>({...item,v:null}))
     default:
       throw new Error("登録されていないActionです。")
   }
