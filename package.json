@@ -10,12 +10,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "cf": "^1.1.0",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@eslint/js": "^10.0.1",
     "@rolldown/plugin-babel": "^0.3.1",
     "@types/babel__core": "^7.20.5",
