@@ -60,9 +60,10 @@ export const calculateTotal = (answered: Answered[]) => {
 
   answered.map((item) => {
     /** keyに0が含まれていると仮定 */
-    const value = total.get(item.questionType) as number;
+    const questionType=questions[item.id-1].questionType
+    const value = total.get(questionType) as number;
     if (item.v !== null) {
-      total.set(item.questionType, value + item.v);
+      total.set(questionType, value + item.v);
     }
   });
   return total;
