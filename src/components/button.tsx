@@ -1,3 +1,5 @@
+import styles from "./button.module.css"
+
 import { Check, Eraser, Minus } from "lucide-react";
 import type { Answered } from "../constants";
 
@@ -67,8 +69,9 @@ export const DeleteAnswerButton = ({ onClick }: { onClick: () => void }) => {
   return (
     <button
       onClick={onClick}
+      className={styles.eraser}
     >
-      <Eraser />
+      <Eraser/>
     </button>
   );
 };
