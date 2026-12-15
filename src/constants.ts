@@ -17,7 +17,7 @@ export type Question = {
   questionType:QuestionType
 };
 
-export type Answered=Question & { id: number; v: number}
+export type Answered = Question & { id: number; v: number | null };
 
 const study = [
   "資格toeic院進の勉強をしている",
@@ -103,7 +103,6 @@ asobi.map((i) => {
   });
 });
 
-
 export const keys = new Set<QuestionType>();
 questions.map((item) => {
   keys.add(item.questionType);
@@ -119,7 +118,7 @@ export const calculateTotal = (answered: Answered[]) => {
   answered.map((item) => {
     /** keyに0が含まれていると仮定 */
     const value = total.get(item.questionType) as number;
-    if(item.v!==-1){
+    if (item.v !== -1) {
       total.set(item.questionType, value + item.v);
     }
   });
