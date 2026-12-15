@@ -1,3 +1,5 @@
+import "./App.css"
+
 import { useReducer } from "react";
 import { calculateTotal, questions, type Answered } from "./constants";
 import { reducer } from "./reducer";
@@ -42,21 +44,21 @@ const App = () => {
 
   return (
     <div>
-      <div className="divide-y divide-gray-500/30 px-4">
+      <div>
         {answered.map((a, idx) => {
           return (
-            <div key={idx} className="py-4">
+            <div key={idx}>
               <h2>
                 Q.{idx + 1} {a.text}
               </h2>
-              <div className="flex items-center gap-2">
-                <p className="text-sm">あてはまらない</p>
+              <div>
+                <p>あてはまらない</p>
                 <ButtonGroup
                   answered={a}
                   idx={idx}
                   handleInsertAnswer={handleInsertAnswer}
                 />
-                <p className="text-sm">あてはまる</p>
+                <p>あてはまる</p>
                 <DeleteAnswerButton
                   onClick={() => {
                     handleDeleteAnswer(idx + 1);
