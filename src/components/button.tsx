@@ -23,38 +23,38 @@ export const ButtonGroup = ({
   idx,
   handleInsertAnswer,
 }: {
-  answered: Answered;
+  answered: Answered|undefined;
   idx: number;
   handleInsertAnswer: (answer: Answered) => void;
 }) => {
   return (
     <div>
       <Button
-        active={answered.v === 1}
+        active={!!answered && answered.v === 1}
         onClick={() => {
           handleInsertAnswer({ ...answered, v: 1, id: idx + 1 });
         }}
       />
       <Button
-        active={answered.v === 2}
+        active={!!answered && answered.v === 2}
         onClick={() => {
           handleInsertAnswer({ ...answered, v: 2, id: idx + 1 });
         }}
       />
       <Button
-        active={answered.v === 3}
+        active={!!answered && answered.v === 3}
         onClick={() => {
           handleInsertAnswer({ ...answered, v: 3, id: idx + 1 });
         }}
       />
       <Button
-        active={answered.v === 4}
+        active={!!answered && answered.v === 4}
         onClick={() => {
           handleInsertAnswer({ ...answered, v: 4, id: idx + 1 });
         }}
       />
       <Button
-        active={answered.v === 5}
+        active={!!answered && answered.v === 5}
         onClick={() => {
           handleInsertAnswer({ ...answered, v: 5, id: idx + 1 });
         }}

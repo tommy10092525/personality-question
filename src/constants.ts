@@ -24,7 +24,8 @@ export type Answered = { id: number; v: number | null };
 // 4指標それぞれについて定数を定義する
 const seijitsu = [
   "誠実1",
-  "誠実2"
+  "誠実2",
+  "誠実3"
 ];
 
 const shakou = [
