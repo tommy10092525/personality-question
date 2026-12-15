@@ -9,6 +9,7 @@
 // 9 大学に友達が多い
 // 10 授業はいつも友達と受けている
 
+
 export type QuestionType="学業" | "遊び" | "バイト" | "就活";
 
 export type Question = {
