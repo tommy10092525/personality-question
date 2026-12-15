@@ -19,11 +19,11 @@ export type Question = {
   questionType: QuestionType;
 };
 
-export type Answered = Question & { id: number; v: number | null };
+export type Answered = { id: number; v: number | null };
 
 // 4指標それぞれについて定数を定義する
 const seijitsu = [
-  "誠実121114",
+  "誠実1",
   "誠実2"
 ];
 

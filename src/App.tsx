@@ -45,16 +45,16 @@ const App = () => {
   return (
     <div>
       <div>
-        {answered.map((a, idx) => {
+        {questions.map((q, idx) => {
           return (
             <div key={idx}>
               <h2>
-                Q.{idx + 1} {a.text}
+                Q.{idx + 1} {q.text}
               </h2>
               <div>
                 <p>あてはまらない</p>
                 <ButtonGroup
-                  answered={a}
+                  answered={answered[idx]}
                   idx={idx}
                   handleInsertAnswer={handleInsertAnswer}
                 />
