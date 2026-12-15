@@ -54,7 +54,7 @@ const App = () => {
               <div>
                 <p>あてはまらない</p>
                 <ButtonGroup
-                  answered={answered[idx]}
+                  answered={answered.at(idx)}
                   idx={idx}
                   handleInsertAnswer={handleInsertAnswer}
                 />
