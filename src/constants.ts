@@ -40,7 +40,7 @@ const asobi = [
 
 export const questions: Question[] = [
   {
-    text: "大学生活で一番大事なのはきちんと授業に行くことだ",
+    text: "大学生活で一番大事なのはきちんと授業に行くことだ...",
     questionType: "学業",
   },
   {
