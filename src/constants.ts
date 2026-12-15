@@ -10,7 +10,9 @@
 // 10 授業はいつも友達と受けている
 
 
-export type QuestionType="学業" | "遊び" | "バイト" | "就活";
+export const questionTypes=["学業" , "遊び" , "バイト" , "就活"] as const
+
+export type QuestionType=typeof questionTypes[number]
 
 export type Question = {
   text: string;
@@ -39,7 +41,7 @@ const asobi = [
   "2限は起きれないものだ。",
 ];
 
-export const questions: Question[] = [
+export const questions = [
   {
     text: "大学生活で一番大事なのはきちんと授業に行くことだ...",
     questionType: "学業",
@@ -80,7 +82,7 @@ export const questions: Question[] = [
     text: "授業はいつも友達と受けている",
     questionType: "遊び",
   },
-];
+] satisfies Question[];
 
 study.map((i) => {
   questions.push({
@@ -103,22 +105,19 @@ asobi.map((i) => {
   });
 });
 
-export const keys = new Set<QuestionType>();
-questions.map((item) => {
-  keys.add(item.questionType);
-});
+export const questionSet = new Set<QuestionType>(questionTypes);
 
 /** 集計結果をMapオブジェクトで返す。 */
 export const calculateTotal = (answered: Answered[]) => {
   const total = new Map<QuestionType, number>();
-  keys.forEach((key) => {
+  questionSet.forEach((key) => {
     total.set(key, 0);
   });
 
   answered.map((item) => {
     /** keyに0が含まれていると仮定 */
     const value = total.get(item.questionType) as number;
-    if (item.v !== -1) {
+    if (item.v !== null) {
       total.set(item.questionType, value + item.v);
     }
   });
