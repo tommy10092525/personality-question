@@ -51,7 +51,7 @@ const App = () => {
               <h2>
                 Q.{idx + 1} {q.text}
               </h2>
-              <div>
+              <div className="flex">
                 <p>あてはまらない</p>
                 <ButtonGroup
                   answered={answered.at(idx)}

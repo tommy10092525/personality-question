@@ -1,0 +1,17 @@
+p{
+    color: red;
+
+
+}
+
+body{
+    background-image: url("kumo.png");
+}
+button.eraser{
+    background-color: blueviolet;
+}
+
+.flex{
+    display: flex;
+    align-items: center;
+}
