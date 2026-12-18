@@ -26,15 +26,10 @@ describe("Resultmap",()=>{
   test("resultmapに各指標が3回ずつ含まれている",()=>{
     const mp=new Map<QuestionType,number>([["協調性",0],["社交性",0],["誠実性",0],["開放性",0]])
     resultMap.map(item=>{
-      let key=item.key[0]
-      let value=mp.get(key)
-      if(typeof value==="undefined") throw new Error("keyに対応する値がありません")
-      mp.set(item.key[0],value+1)
-
-      key=item.key[1]
-      value=mp.get(key)
-      if(typeof value==="undefined") throw new Error("keyに対応する値がありません")
-      mp.set(item.key[1],value+1)
+      item.key.map(k=>{
+        const value=mp.getOrInsert(k,0)
+        mp.set(k,value+1)
+      })
     })
     Array.from(mp.values()).map(value=>{
       expect(value).toBe(3)
