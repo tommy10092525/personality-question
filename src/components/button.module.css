@@ -1,21 +1,44 @@
 .c1{
-  background-color: red;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  margin-right: 20px;
+  border: 2.5px solid orange;
 }
 
 .c2{
-  background-color: orange;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin-left: 20px;
+  margin-right: 20px;
+  border: 2.5px solid orange;
 }
 
 .c3{
-  background-color: yellow;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  margin-left: 20px;
+  margin-right: 20px;
+  border: 2.5px solid gray;
 }
 
 .c4{
-  background-color: green;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin-left: 20px;
+  margin-right: 20px;
+  border: 2.5px solid rgb(42, 105, 253);
 }
 
 .c5{
-  background-color: blue;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  margin-left: 20px;
+  border: 2.5px solid rgb(42, 105, 253);
 }
 
 .active{

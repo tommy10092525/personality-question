@@ -52,13 +52,13 @@ const App = () => {
                 Q.{idx + 1} {q.text}
               </h2>
               <div className="flex">
-                <p>あてはまらない</p>
+                <p><div className="p1">あてはまる</div></p>
                 <ButtonGroup
                   answered={answered.at(idx)}
                   idx={idx}
                   handleInsertAnswer={handleInsertAnswer}
                 />
-                <p>あてはまる</p>
+                <p><div className="p2">あてはまらない</div></p>
                 <DeleteAnswerButton
                   onClick={() => {
                     handleDeleteAnswer(idx + 1);

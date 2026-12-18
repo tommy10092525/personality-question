@@ -1,12 +1,23 @@
-p{
-    color: red;
-
-
-}
-
 body{
-    background-image: url("kumo.png");
+    background-color: #E6E6E6;
 }
+
+p{
+    margin-left: 50px;
+    margin-right: 50px;
+    font-size: 20px;
+}
+.p1{
+    color: orange;
+    
+
+}
+
+.p2{
+    color:blue;
+}
+
+
 button.eraser{
     background-color: blueviolet;
 }
