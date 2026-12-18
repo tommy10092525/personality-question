@@ -36,7 +36,7 @@ describe("Resultmap",()=>{
       if(typeof value==="undefined") throw new Error("keyに対応する値がありません")
       mp.set(item.key[1],value+1)
     })
-    mp.values().map(value=>{
+    Array.from(mp.values()).map(value=>{
       expect(value).toBe(3)
     })
   })
