@@ -69,3 +69,32 @@ export const calculateTotal = (answered: Answered[]) => {
   });
   return total;
 };
+
+// resultMapの正しさはテストで担保する
+export const resultMap: { key: [QuestionType, QuestionType]; text: string }[] =
+  [
+    {
+      key: ["協調性", "社交性"],
+      text: "協調性と社交性が高い人",
+    },
+    {
+      key: ["協調性", "誠実性"],
+      text: "協調性と誠実性が高い人",
+    },
+    {
+      key: ["協調性", "開放性"],
+      text: "協調性と開放性が高い人",
+    },
+    {
+      key: ["社交性", "誠実性"],
+      text: "社交性と誠実性が高い人",
+    },
+    {
+      key: ["社交性", "開放性"],
+      text: "社交性と開放性が高い人",
+    },
+    {
+      key: ["誠実性", "開放性"],
+      text: "誠実性と開放性が高い人",
+    },
+  ];
